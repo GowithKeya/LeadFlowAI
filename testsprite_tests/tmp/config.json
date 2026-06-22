@@ -1,0 +1,24 @@
+{
+  "status": "init",
+  "executionArgs": {
+    "projectName": "LeadFlow-AI",
+    "projectPath": "C:\\Users\\Kartik\\OneDrive\\Documents\\Desktop\\AI project\\LeadFlow-AI",
+    "testIds": [
+      "TC001",
+      "TC002",
+      "TC003",
+      "TC004",
+      "TC005",
+      "TC006",
+      "TC007",
+      "TC008",
+      "TC009",
+      "TC010"
+    ],
+    "additionalInstruction": "test backend api endpoints",
+    "serverMode": "development",
+    "envs": {
+      "API_KEY": "sk-user-Y6O7PwXBJAG3qfjoVfW7hYeHlt_qxUovt4BhNihVODmFdt8PSNBHJB52nyGrkITHcNwGs6rMDfH9JuJ39CsTD_VYudyJ-cJAyTgRl12DxngUXINjQq6vb8UfrY2ojoxrptc"
+    }
+  }
+}
