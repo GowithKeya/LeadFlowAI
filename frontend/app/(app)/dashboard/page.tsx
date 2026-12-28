@@ -73,7 +73,7 @@ export default function DashboardPage() {
   const newCount = leads.filter((l) => l.stage === "new").length;
   const qualifiedCount = leads.filter((l) => l.stage === "qualified").length;
   const engagedCount = leads.filter((l) => ["outreach_sent", "customer_replied", "followup_scheduled"].includes(l.stage)).length;
-  
+
   // Channels breakdown calculation
   const sourceCounts: { [key: string]: number } = {};
   leads.forEach((l) => {
@@ -93,7 +93,7 @@ export default function DashboardPage() {
 
   // If no channels exist yet, default it
   if (channelsData.length === 0) {
-    channelsData.push({ name: "Direct", value: 100, color: "#3B82F6" });
+    channelsData.push({ name: "No channel data", value: 0, color: "#d1d5db" });
   }
 
   return (
@@ -101,19 +101,18 @@ export default function DashboardPage() {
       {/* Header Row */}
       <div className="flex justify-between items-center">
         <h1 className="text-xl font-bold font-display text-slate-800 tracking-tight">Dashboard</h1>
-        <button className="flex items-center gap-2 px-3 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-600 shadow-sm hover:bg-slate-50 transition-colors">
+        <span className="flex items-center gap-2 px-3 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-600">
           <Calendar className="w-3.5 h-3.5 text-slate-400" />
-          <span>This Month</span>
-          <ChevronDown className="w-3 h-3 text-slate-400" />
-        </button>
+          <span>All records</span>
+        </span>
       </div>
 
       {/* Metrics Row with Sparklines */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Metric 1 - Total Leads */}
-        <div className="bg-white border border-slate-200/80 p-6 rounded-2xl shadow-[0_4px_20px_rgba(0,0,0,0.015)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.03)] transition-all flex flex-col">
+        <div className="bg-white border border-slate-200/80 p-5 rounded-lg shadow-[0_4px_20px_rgba(0,0,0,0.015)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.03)] transition-all flex flex-col">
           <div className="flex justify-between items-start mb-2">
-            <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider font-display">Total Leads</span>
+            <span className="text-xs font-semibold text-slate-600 uppercase tracking-wider font-display">Total Leads</span>
           </div>
           <div className="flex items-center justify-between mb-4">
             <span className="text-3xl font-bold font-display text-slate-800 tracking-tight">{totalLeads}</span>
@@ -135,14 +134,14 @@ export default function DashboardPage() {
             </ResponsiveContainer>
           </div>
           <span className="text-xs text-emerald-600 flex items-center gap-1 font-semibold">
-            <ArrowUpRight className="w-3 h-3" /> +12.4% <span className="text-slate-400 font-medium">vs last week</span>
+            <ArrowUpRight className="w-3 h-3" /> Illustrative trend
           </span>
         </div>
 
         {/* Metric 2 - Hot Leads */}
-        <div className="bg-white border border-slate-200/80 p-6 rounded-2xl shadow-[0_4px_20px_rgba(0,0,0,0.015)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.03)] transition-all flex flex-col">
+        <div className="bg-white border border-slate-200/80 p-5 rounded-lg shadow-[0_4px_20px_rgba(0,0,0,0.015)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.03)] transition-all flex flex-col">
           <div className="flex justify-between items-start mb-2">
-            <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider font-display">Hot Leads</span>
+            <span className="text-xs font-semibold text-slate-600 uppercase tracking-wider font-display">Hot Leads</span>
           </div>
           <div className="flex items-center justify-between mb-4">
             <span className="text-3xl font-bold font-display text-slate-800 tracking-tight">{hotLeads}</span>
@@ -164,14 +163,14 @@ export default function DashboardPage() {
             </ResponsiveContainer>
           </div>
           <span className="text-xs text-emerald-600 flex items-center gap-1 font-semibold">
-            <ArrowUpRight className="w-3 h-3" /> +18.2% <span className="text-slate-400 font-medium">vs last week</span>
+            <ArrowUpRight className="w-3 h-3" /> Illustrative trend
           </span>
         </div>
 
         {/* Metric 3 - Followups Due */}
-        <div className="bg-white border border-slate-200/80 p-6 rounded-2xl shadow-[0_4px_20px_rgba(0,0,0,0.015)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.03)] transition-all flex flex-col">
+        <div className="bg-white border border-slate-200/80 p-5 rounded-lg shadow-[0_4px_20px_rgba(0,0,0,0.015)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.03)] transition-all flex flex-col">
           <div className="flex justify-between items-start mb-2">
-            <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider font-display">Followups Due</span>
+            <span className="text-xs font-semibold text-slate-600 uppercase tracking-wider font-display">Followups Due</span>
           </div>
           <div className="flex items-center justify-between mb-4">
             <span className="text-3xl font-bold font-display text-slate-800 tracking-tight">{followupsDue}</span>
@@ -198,9 +197,9 @@ export default function DashboardPage() {
         </div>
 
         {/* Metric 4 - Conversion Rate */}
-        <div className="bg-white border border-slate-200/80 p-6 rounded-2xl shadow-[0_4px_20px_rgba(0,0,0,0.015)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.03)] transition-all flex flex-col">
+        <div className="bg-white border border-slate-200/80 p-5 rounded-lg shadow-[0_4px_20px_rgba(0,0,0,0.015)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.03)] transition-all flex flex-col">
           <div className="flex justify-between items-start mb-2">
-            <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider font-display">Conversion Rate</span>
+            <span className="text-xs font-semibold text-slate-600 uppercase tracking-wider font-display">Conversion Rate</span>
           </div>
           <div className="flex items-center justify-between mb-4">
             <span className="text-3xl font-bold font-display text-slate-800 tracking-tight">{conversionRate}%</span>
@@ -222,15 +221,15 @@ export default function DashboardPage() {
             </ResponsiveContainer>
           </div>
           <span className="text-xs text-emerald-600 flex items-center gap-1 font-semibold">
-            <ArrowUpRight className="w-3 h-3" /> +2.1% <span className="text-slate-400 font-medium">vs last month</span>
+            <ArrowUpRight className="w-3 h-3" /> Illustrative trend
           </span>
         </div>
       </div>
 
       {/* Lead Pipeline Chevron Diagram */}
-      <div className="bg-white border border-slate-200/80 p-6 rounded-2xl shadow-[0_4px_20px_rgba(0,0,0,0.015)]">
+      <div className="bg-white border border-slate-200/80 p-5 rounded-lg shadow-[0_4px_20px_rgba(0,0,0,0.015)]">
         <h3 className="text-sm font-semibold font-display text-slate-800 uppercase tracking-wider mb-6">Lead Pipeline</h3>
-        
+
         <div className="flex flex-col lg:flex-row items-center gap-3">
           {/* Step 1: Raw Leads */}
           <div className="w-full flex-1 relative bg-blue-50/50 border border-blue-100/50 rounded-xl p-5 flex flex-col items-center justify-center transition-all hover:bg-blue-50">
@@ -279,7 +278,7 @@ export default function DashboardPage() {
       {/* Bottom Grid: Activity, Channels, AI Insights */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Recent Activity */}
-        <div className="bg-white border border-slate-200/80 p-6 rounded-2xl shadow-[0_4px_20px_rgba(0,0,0,0.015)] flex flex-col justify-between">
+        <div className="bg-white border border-slate-200/80 p-5 rounded-lg shadow-[0_4px_20px_rgba(0,0,0,0.015)] flex flex-col justify-between">
           <div>
             <h3 className="text-sm font-semibold font-display text-slate-800 uppercase tracking-wider mb-6">Recent Activity</h3>
             <div className="space-y-6">
@@ -321,7 +320,7 @@ export default function DashboardPage() {
               )}
             </div>
           </div>
-          
+
           <div className="mt-8 pt-4 border-t border-slate-100">
             <button className="text-xs font-semibold text-[#6366f1] hover:text-[#4f46e5] transition-colors flex items-center gap-1.5">
               <span>View all activity</span>
@@ -331,10 +330,10 @@ export default function DashboardPage() {
         </div>
 
         {/* Top Channels Donut Chart */}
-        <div className="bg-white border border-slate-200/80 p-6 rounded-2xl shadow-[0_4px_20px_rgba(0,0,0,0.015)] flex flex-col justify-between">
+        <div className="bg-white border border-slate-200/80 p-5 rounded-lg shadow-[0_4px_20px_rgba(0,0,0,0.015)] flex flex-col justify-between">
           <div>
             <h3 className="text-sm font-semibold font-display text-slate-800 uppercase tracking-wider mb-6">Top Channels</h3>
-            
+
             <div className="flex items-center gap-4 py-3">
               {/* Donut Canvas */}
               <div className="relative w-[130px] h-[130px] shrink-0">
@@ -386,7 +385,7 @@ export default function DashboardPage() {
         </div>
 
         {/* AI Insight Card */}
-        <div className="bg-white border border-slate-200/80 p-6 rounded-2xl shadow-[0_4px_20px_rgba(0,0,0,0.015)] flex flex-col justify-between overflow-hidden relative">
+        <div className="bg-white border border-slate-200/80 p-5 rounded-lg shadow-[0_4px_20px_rgba(0,0,0,0.015)] flex flex-col justify-between overflow-hidden relative">
           <div>
             <div className="flex items-center gap-3 mb-6">
               <div className="w-8 h-8 rounded-full bg-indigo-50 text-[#6366f1] flex items-center justify-center">
@@ -394,10 +393,10 @@ export default function DashboardPage() {
               </div>
               <h3 className="text-sm font-semibold font-display text-slate-800 uppercase tracking-wider">AI Insight</h3>
             </div>
-            
+
             <p className="text-sm text-slate-500 leading-relaxed font-sans pr-2">
-              Based on the {totalLeads} prospect records scanned, checkout latency remains the most common gap.
-              AI suggests adjusting the outbound copy configuration to target latency optimization.
+              {totalLeads === 0 ? "No prospect records yet. Add a lead or try the demo to explore recommendations." : "Illustrative insight: checkout latency is one example of a possible gap."}
+
             </p>
           </div>
 

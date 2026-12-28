@@ -168,3 +168,7 @@ Chips & Tags
 Status Tags: Pill-shaped, using 10% opacity of the status color for the background and 100% opacity for the text and icon.
 Navigation
 Sidebar: Dark navy (#0f172a). Icons should be thin-stroke (2px) and monochromatic, turning primary indigo when active. Use a subtle vertical glow line on the left of the active item.
+
+## Editorial refresh (local design review)
+
+A clean cool-white studio-inspired landing page with large sans-serif type, a floating navigation bar, a subtle dotted background and blue action controls. Product workflow is the visual feature rather than neon effects. Light feature, pricing, FAQ and roadmap cards use subtle borders; dark product walkthroughs retain high contrast. The workspace uses tighter card spacing, a responsive sidebar, a collapsed demo controller, and honest labels for illustrative trends. Preserve functional navigation and demo controls. No new dependencies.

@@ -518,9 +518,10 @@ LeadFlow AI`;
       <section className="hero">
         <div className="hero-bg-glow"></div>
         <div className="hero-container">
+          <p className="hero-eyebrow">Lead qualification / Outreach / Follow-ups</p>
           <h1 className="hero-headline">
-            Transform Raw Leads Into <br />
-            <span className="gradient-text">Qualified Sales Conversations</span>
+            Turn qualified leads into <br />
+            <span className="gradient-text">real conversations.</span>
           </h1>
           <p className="hero-subheadline">
             LeadFlow AI automatically qualifies leads, generates personalized outreach, analyzes replies,
@@ -542,7 +543,7 @@ LeadFlow AI`;
 
           {/* Hero Visual: Animated AI Pipeline */}
           <div className="hero-pipeline-wrapper">
-            <div className="pipeline-title">Continuous AI Sales Operations Pipeline</div>
+            <div className="pipeline-title">How a lead moves through the workflow</div>
             <div className="pipeline-container">
               {/* Node 1: CSV Upload */}
               <div
@@ -1163,7 +1164,7 @@ LeadFlow AI`;
         <div className="container">
           <div className="section-header text-center">
             <span className="section-tag">System Capabilities</span>
-            <h2 className="section-title">Designed for enterprise sales teams.</h2>
+            <h2 className="section-title">One workspace for every stage.</h2>
             <p className="section-sub">
               A full-cycle outbound operations framework inside one clean system.
             </p>
@@ -1262,7 +1263,7 @@ LeadFlow AI`;
       {/* Social Proof Section */}
       <section className="social-proof-section" ref={statsSectionRef}>
         <div className="container">
-          <div className="stats-grid">
+          <div className="section-header text-center" style={{ marginBottom: "1.5rem" }}><span className="section-tag">Illustrative goals</span><p className="section-sub">Example targets for the demo, not measured customer outcomes.</p></div><div className="stats-grid">
             <div className="stat-item">
               <div className="stat-value">{statLessWork}%</div>
               <div className="stat-label">Less Manual Work</div>
@@ -1633,8 +1634,8 @@ LeadFlow AI`;
         <div className="container text-center">
           <div className="cta-box card-glass">
             <h2 className="cta-headline">
-              Stop Managing Leads. <br />
-              <span className="gradient-text">Start Closing Deals.</span>
+              Less lead administration. <br />
+              <span className="gradient-text">More time for conversations.</span>
             </h2>
             <p className="cta-sub">
               LeadFlow AI handles qualification, outreach, follow-ups, and lead intelligence while your team
