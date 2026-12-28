@@ -1,6 +1,7 @@
 "use client";
 
 import React, { createContext, useContext, useState, useEffect } from "react";
+import { LEADFLOW_DEMO_MODE } from "./demo-mode";
 import { ApiClient, Lead, LeadActivity, BusinessContext, DashboardMetrics } from "../services/api-client";
 
 export function normalizeLeadStatus(status: string | undefined | null): string {
@@ -104,11 +105,12 @@ export function LeadProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const checkBackendHealth = async (): Promise<boolean> => {
+    if (LEADFLOW_DEMO_MODE) return false;
     try {
       const res = await fetch("/api/health");
       if (res.ok) {
         const data = await res.json();
-        return data.status === "healthy" || data.status === "OK" || true;
+        return data.status === "healthy" || data.status === "OK";
       }
       return false;
     } catch {
@@ -118,7 +120,7 @@ export function LeadProvider({ children }: { children: React.ReactNode }) {
 
   const refreshData = async () => {
     setLoading(true);
-    const online = await checkBackendHealth();
+    const online = !LEADFLOW_DEMO_MODE && await checkBackendHealth();
     setIsBackendOnline(online);
 
     if (online) {
@@ -190,6 +192,7 @@ export function LeadProvider({ children }: { children: React.ReactNode }) {
 
       } catch (err) {
         console.error("Backend fetch failed, using fallback mock data:", err);
+        setIsBackendOnline(false);
         loadMockData();
       }
     } else {
@@ -205,7 +208,7 @@ export function LeadProvider({ children }: { children: React.ReactNode }) {
         id: 1,
         first_name: "John",
         last_name: "Doe",
-        email: "john@acme.com",
+        email: "john@example.com",
         phone: "+1-555-0101",
         company: "Acme Corp",
         industry: "SaaS Agency",
@@ -228,7 +231,7 @@ export function LeadProvider({ children }: { children: React.ReactNode }) {
         id: 2,
         first_name: "Jane",
         last_name: "Smith",
-        email: "jane@apex.com",
+        email: "jane@example.com",
         phone: "+1-555-0102",
         company: "Apex Global",
         industry: "E-Commerce",
@@ -251,7 +254,7 @@ export function LeadProvider({ children }: { children: React.ReactNode }) {
         id: 3,
         first_name: "Robert",
         last_name: "Johnson",
-        email: "robert@localbistro.com",
+        email: "robert@example.com",
         phone: "+1-555-0103",
         company: "Local Bistro Group",
         industry: "Restaurant",
@@ -371,7 +374,7 @@ export function LeadProvider({ children }: { children: React.ReactNode }) {
         id: i,
         first_name: first,
         last_name: last,
-        email: `${first.toLowerCase()}.${last.toLowerCase()}@${companies[i % companies.length].toLowerCase().replace(/\s+/g, "")}.com`,
+        email: `${first.toLowerCase()}.${last.toLowerCase()}@example.com`,
         phone: `+1-555-01${i.toString().padStart(2, "0")}`,
         company,
         industry,
@@ -520,7 +523,7 @@ export function LeadProvider({ children }: { children: React.ReactNode }) {
       id: nextId,
       first_name: leadData.first_name || "New",
       last_name: leadData.last_name || "Lead",
-      email: leadData.email || "new@lead.com",
+      email: leadData.email || "new@example.com",
       phone: leadData.phone || "+1-555-0000",
       company: leadData.company || "New Company",
       industry: leadData.industry || "Technology",
@@ -767,7 +770,7 @@ export function LeadProvider({ children }: { children: React.ReactNode }) {
         id: DEMO_LEAD_ID,
         first_name: "Sarah",
         last_name: "Jenkins",
-        email: "sarah.j@cloudscale.com",
+        email: "sarah.j@example.com",
         phone: "+1-555-0899",
         company: "CloudScale Solutions",
         industry: "B2B SaaS",
@@ -795,7 +798,7 @@ export function LeadProvider({ children }: { children: React.ReactNode }) {
         lead_id: DEMO_LEAD_ID,
         activity_type: "lead_created",
         channel: "system",
-        note: "Lead created from Web Form submission (sarah.j@cloudscale.com).",
+        note: "Lead created from Web Form submission (sarah.j@example.com).",
         created_at: new Date().toISOString(),
         updated_at: ""
       };
@@ -844,7 +847,7 @@ export function LeadProvider({ children }: { children: React.ReactNode }) {
           lead_id: DEMO_LEAD_ID,
           activity_type: "outreach_sent",
           channel: "email",
-          note: "AI outreach sent to sarah.j@cloudscale.com. Pitch topic: latency-based dropoff reduction.",
+          note: "AI outreach sent to sarah.j@example.com. Pitch topic: latency-based dropoff reduction.",
           created_at: new Date().toISOString(),
           updated_at: ""
         },

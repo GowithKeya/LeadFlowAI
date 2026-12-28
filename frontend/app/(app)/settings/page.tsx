@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { Cpu, Key, Save, Check, Briefcase } from "lucide-react";
 import { useLeads } from "@/lib/lead-context";
+import { LEADFLOW_DEMO_MODE } from "@/lib/demo-mode";
 
 export default function SettingsPage() {
   const { businessContext, saveBusinessContext } = useLeads();
@@ -70,7 +71,7 @@ export default function SettingsPage() {
       {/* Header */}
       <div>
         <h1 className="text-xl font-bold font-display text-slate-800 tracking-tight">System Operations &amp; Keys</h1>
-        <p className="text-sm text-slate-500 mt-1">Configure active AI models, business context parameters, and third-party CRM API integrations.</p>
+        <p className="text-sm text-slate-500 mt-1">{LEADFLOW_DEMO_MODE ? "Edit fictional business context for this browser session. Live AI and integrations are disabled." : "Configure active AI models, business context parameters, and third-party CRM API integrations."}</p>
       </div>
 
       <form onSubmit={handleSave} className="space-y-6">
@@ -228,6 +229,7 @@ export default function SettingsPage() {
         </div>
 
         {/* Card 3: API Keys & Credentials */}
+        {LEADFLOW_DEMO_MODE ? <div className="bg-white border border-blue-200 p-6 rounded-2xl"><h3 className="font-semibold text-sm text-slate-800">Integrations disabled in public demo</h3><p className="text-sm text-slate-500 mt-2">No API tokens or credentials can be entered here. The prototype runs in your browser only.</p></div> : (
         <div className="bg-white border border-slate-200 p-6 rounded-2xl shadow-sm space-y-6">
           <div className="flex justify-between items-center border-b border-slate-100 pb-3">
             <h3 className="text-sm font-semibold text-slate-800 flex items-center gap-2 font-display uppercase tracking-wider">
@@ -293,6 +295,7 @@ export default function SettingsPage() {
           </div>
         </div>
 
+        )}
         {/* Footer Actions */}
         <div className="flex justify-end gap-3">
           <button
@@ -302,7 +305,7 @@ export default function SettingsPage() {
             {saveSuccess ? (
               <>
                 <Check className="w-4 h-4" />
-                <span>Configuration Saved</span>
+                <span>{LEADFLOW_DEMO_MODE ? "Demo Configuration Updated" : "Configuration Saved"}</span>
               </>
             ) : (
               <>

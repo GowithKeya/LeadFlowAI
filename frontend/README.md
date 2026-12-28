@@ -65,3 +65,10 @@ cd testsprite_tests
 python TC001_Visit_landing_page_and_enter_the_app.py
 ```
 Test results, logs, and coverage reports are outputted to the `frontend/testsprite_tests/tmp/` folder.
+
+
+## Public portfolio demo on Vercel
+
+Import this repository and select the `frontend` root directory with the Next.js preset. Set the build-time public environment variable `NEXT_PUBLIC_LEADFLOW_DEMO=1` for both Production and Preview, then build normally. Demo mode skips the backend health check and blocks API calls and rewrites. All leads, messages, pricing and activity are illustrative; no contact is sent and no payments or real integrations are available. No credentials are needed or accepted in the demo.
+
+The standard local development mode still connects to Flask at http://127.0.0.1:5000. For a separately secured hosted backend, omit the demo flag and set the server-side `LEADFLOW_BACKEND_URL` to its HTTPS base URL. Do not expose the existing prototype backend publicly without proper authentication, persistent storage and protection for secrets. Never enter real contact data or credentials into a public demo.

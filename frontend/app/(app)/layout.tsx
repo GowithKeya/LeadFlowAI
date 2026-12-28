@@ -19,6 +19,7 @@ import {
   Info
 } from "lucide-react";
 import { LeadProvider, useLeads } from "../../lib/lead-context";
+import { LEADFLOW_DEMO_MODE } from "../../lib/demo-mode";
 import { useState } from "react";
 
 function SidebarNav() {
@@ -97,14 +98,14 @@ function DemoControllerPanel() {
               className="flex items-center justify-center gap-1.5 px-3 py-2 bg-indigo-600/90 hover:bg-indigo-600 text-white rounded-lg font-medium transition-all shadow-[0_2px_8px_rgba(99,102,241,0.2)] font-display"
             >
               <Database className="w-3.5 h-3.5" />
-              <span>Load 50 Leads</span>
+              <span>Load 50 Sample Leads</span>
             </button>
             <button
               onClick={resetDatabase}
               className="flex items-center justify-center gap-1.5 px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 rounded-lg font-medium transition-all"
             >
               <RotateCcw className="w-3.5 h-3.5" />
-              <span>Reset State</span>
+              <span>{LEADFLOW_DEMO_MODE ? "Reset Demo" : "Reset State"}</span>
             </button>
           </div>
 
@@ -206,7 +207,7 @@ function MainLayoutContent({ children }: { children: React.ReactNode }) {
             </div>
             <div className="hidden md:flex flex-col">
               <span className="text-xs font-semibold text-white">Sales Administrator</span>
-              <span className="text-[10px] text-gray-500">admin@leadflow.ai</span>
+              <span className="text-[10px] text-gray-500">{LEADFLOW_DEMO_MODE ? "demo@example.com" : "admin@leadflow.ai"}</span>
             </div>
           </div>
           <Link
@@ -243,11 +244,12 @@ function MainLayoutContent({ children }: { children: React.ReactNode }) {
             {/* Quick stats glow */}
             <div className="hidden sm:flex items-center gap-2 bg-indigo-50 text-[#7d9abb] border border-indigo-100 px-3 py-1 rounded-full text-xs font-semibold shadow-sm">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>Lead workspace</span>
+              <span>{LEADFLOW_DEMO_MODE ? "Public demo" : isBackendOnline ? "Lead workspace" : "Local simulator"}</span>
             </div>
           </div>
         </header>
 
+        {LEADFLOW_DEMO_MODE && <div role="note" className="shrink-0 bg-blue-50 border-b border-blue-200 text-blue-900 px-3 md:px-8 py-2 text-xs font-medium">PUBLIC DEMO • Fictional data and local session changes only. Do not enter real contact details or credentials. No live messages are sent.</div>}
         {/* Content Body */}
         <main className="flex-1 overflow-y-auto p-3 md:p-8 bg-[#f5f7fb] relative">
           {children}

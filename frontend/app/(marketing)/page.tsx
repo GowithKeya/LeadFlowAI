@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import { LEADFLOW_DEMO_MODE } from "../../lib/demo-mode";
 import {
   Play,
   FileUp,
@@ -910,7 +911,7 @@ LeadFlow AI`;
                 </div>
                 <div className="terminal-meta">
                   <div>
-                    <strong>To:</strong> john@acmecorp.com
+                    <strong>To:</strong> john@example.com
                   </div>
                   <div>
                     <strong>Subject:</strong> AI analysis of Acme Corp&apos;s conversion pipeline
@@ -1690,8 +1691,8 @@ LeadFlow AI`;
               </div>
               <div className="footer-col">
                 <h4>Contact</h4>
-                <span className="nav-item-mock">support@leadflow.ai</span>
-                <span className="nav-item-mock">sales@leadflow.ai</span>
+                <span className="nav-item-mock">{LEADFLOW_DEMO_MODE ? "Demo contact only" : "support@leadflow.ai"}</span>
+                <span className="nav-item-mock">{LEADFLOW_DEMO_MODE ? "No sales inquiries" : "sales@leadflow.ai"}</span>
               </div>
             </div>
           </div>

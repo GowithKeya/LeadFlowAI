@@ -69,7 +69,7 @@ export default function LeadsPage() {
       await addLead({
         first_name: "Marcus",
         last_name: "Aurelius",
-        email: "marcus@romantech.com",
+        email: "marcus@example.com",
         phone: "+1-555-0955",
         company: "Roman Tech",
         industry: "Enterprise SaaS",
@@ -82,7 +82,7 @@ export default function LeadsPage() {
       await addLead({
         first_name: "Lucius",
         last_name: "Seneca",
-        email: "seneca@stoic.edu",
+        email: "seneca@example.com",
         phone: "+1-555-0966",
         company: "Stoic Consulting",
         industry: "E-Learning",
@@ -308,8 +308,8 @@ export default function LeadsPage() {
             <div className="space-y-3">
               <label className="text-xs font-semibold text-slate-500">Paste CSV Content (Format: name,email,company,industry)</label>
               <textarea
-                placeholder="Marcus Aurelius,marcus@romantech.com,Roman Tech,Software
-Lucius Seneca,seneca@stoic.edu,Stoic Consulting,Education"
+                placeholder="Marcus Aurelius,marcus@example.com,Roman Tech,Software
+Lucius Seneca,seneca@example.com,Stoic Consulting,Education"
                 value={csvContent}
                 onChange={(e) => setCsvContent(e.target.value)}
                 rows={4}

@@ -1,4 +1,5 @@
 // LeadFlow API Client for Backend Integration
+import { LEADFLOW_DEMO_MODE } from "../lib/demo-mode";
 
 export interface Lead {
   id: number;
@@ -61,6 +62,7 @@ export interface DashboardMetrics {
 }
 
 async function request<T>(path: string, options?: RequestInit): Promise<T> {
+  if (LEADFLOW_DEMO_MODE) throw new Error("Live API is disabled in the public demo.");
   const url = path.startsWith("/") ? path : `/${path}`;
   const response = await fetch(url, {
     ...options,

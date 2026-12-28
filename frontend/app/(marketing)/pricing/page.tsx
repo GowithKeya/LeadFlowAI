@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { LEADFLOW_DEMO_MODE } from "../../../lib/demo-mode";
 import { Check, X, ChevronDown } from "lucide-react";
 
 export default function PricingPage() {
@@ -46,11 +47,10 @@ export default function PricingPage() {
       <section className="pricing-hero">
         <div className="pricing-bg-glow"></div>
         <div className="container text-center">
-          <span className="section-tag">Flexible Plans</span>
-          <h1 className="pricing-title">Simple, transparent pricing.</h1>
+          <span className="section-tag">{LEADFLOW_DEMO_MODE ? "Illustrative plans" : "Flexible Plans"}</span>
+          <h1 className="pricing-title">{LEADFLOW_DEMO_MODE ? "Example pricing concepts." : "Simple, transparent pricing."}</h1>
           <p className="pricing-sub">
-            Choose the perfect autonomous pipeline configuration to supercharge your outbound sales
-            operations.
+            {LEADFLOW_DEMO_MODE ? "Illustrative pricing and proposed features for this portfolio prototype only. No subscriptions, trials, or purchases are available." : "Choose the perfect autonomous pipeline configuration to supercharge your outbound sales operations."}
           </p>
 
           {/* Toggle Control */}
@@ -176,7 +176,7 @@ export default function PricingPage() {
               </ul>
               <div className="plan-cta">
                 <Link href="/dashboard" className="btn btn-primary">
-                  Start Free Trial
+                  {LEADFLOW_DEMO_MODE ? "Explore Demo" : "Start Free Trial"}
                 </Link>
               </div>
             </div>
@@ -228,7 +228,7 @@ export default function PricingPage() {
               </ul>
               <div className="plan-cta">
                 <Link href="/dashboard" className="btn btn-secondary">
-                  Contact Sales
+                  {LEADFLOW_DEMO_MODE ? "Explore Demo" : "Contact Sales"}
                 </Link>
               </div>
             </div>
@@ -448,10 +448,10 @@ export default function PricingPage() {
             </p>
             <div className="cta-actions">
               <Link href="/dashboard" className="btn btn-primary btn-lg">
-                Start Free Trial
+                {LEADFLOW_DEMO_MODE ? "Explore Demo" : "Start Free Trial"}
               </Link>
               <Link href="/dashboard" className="btn btn-secondary btn-lg" id="final-demo-btn">
-                Contact Sales
+                {LEADFLOW_DEMO_MODE ? "Explore Demo" : "Contact Sales"}
               </Link>
             </div>
           </div>
@@ -491,8 +491,8 @@ export default function PricingPage() {
               </div>
               <div className="footer-col">
                 <h4>Contact</h4>
-                <span className="nav-item-mock">support@leadflow.ai</span>
-                <span className="nav-item-mock">sales@leadflow.ai</span>
+                <span className="nav-item-mock">{LEADFLOW_DEMO_MODE ? "Demo contact only" : "support@leadflow.ai"}</span>
+                <span className="nav-item-mock">{LEADFLOW_DEMO_MODE ? "No sales inquiries" : "sales@leadflow.ai"}</span>
               </div>
             </div>
           </div>
