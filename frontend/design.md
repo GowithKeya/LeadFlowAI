@@ -172,3 +172,10 @@ Sidebar: Dark navy (#0f172a). Icons should be thin-stroke (2px) and monochromati
 ## Editorial refresh (local design review)
 
 A clean cool-white studio-inspired landing page with large sans-serif type, a floating navigation bar, a subtle dotted background and blue action controls. Product workflow is the visual feature rather than neon effects. Light feature, pricing, FAQ and roadmap cards use subtle borders; dark product walkthroughs retain high contrast. The workspace uses tighter card spacing, a responsive sidebar, a collapsed demo controller, and honest labels for illustrative trends. Preserve functional navigation and demo controls. No new dependencies.
+## Premium preview design (January 2027)
+
+The marketing and overview workspace preview use warm paper, ink navy, restrained slate-blue accents and a single primary workspace action. Desktop marketing uses a 12-column grid, mobile uses a four-column flow. Dashboard totals and pipeline/source distributions are calculated from the actual session records; static landing previews are explicitly illustrative. No sample outcome is presented as actual customer evidence.
+
+The narrative moves from scattered conversations to a connected lead record and a clear next action; the user-controlled workflow explains each stage without replacing scrolling or hiding information. Scroll reveals are an original, small React + IntersectionObserver + Web Animations implementation inspired by [React Bits Animated Content](https://reactbits.dev/animations/animated-content). No React Bits paid content, GSAP, or new dependencies are added. All copy stays visible without JavaScript and when reduced motion is requested.
+
+Demo mode remains gated by NEXT_PUBLIC_LEADFLOW_DEMO=1. No integrations, credentials, live requests, or purchases are enabled in the public preview. See tests/frontend/README.md for the browser regression command. The existing lockfile audit and old Next lint script are separate release-readiness tasks.

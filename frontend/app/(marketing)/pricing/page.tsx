@@ -33,8 +33,8 @@ export default function PricingPage() {
             </Link>
           </nav>
           <div className="nav-actions">
-            <Link href="/#demo" className="btn btn-secondary btn-sm" id="nav-demo-btn">
-              Watch Demo
+            <Link href="/#showcase" className="btn btn-secondary btn-sm" id="nav-demo-btn">
+              See workflow
             </Link>
             <Link href="/dashboard" className="btn btn-primary btn-sm" id="nav-cta-btn">
               Get Started
@@ -60,7 +60,7 @@ export default function PricingPage() {
             </span>
             <button
               className={`billing-toggle ${isAnnual ? "active" : ""}`}
-              id="billing-toggle-btn"
+              id="billing-toggle-btn" role="switch" aria-checked={isAnnual} aria-label="Annual billing"
               onClick={() => setIsAnnual(!isAnnual)}
             >
               <span className="toggle-circle"></span>
@@ -128,7 +128,7 @@ export default function PricingPage() {
 
             {/* Growth Plan (Recommended) */}
             <div className="pricing-card card-glass recommended">
-              <div className="recommended-badge">MOST POPULAR</div>
+              <div className="recommended-badge">{LEADFLOW_DEMO_MODE ? "EXAMPLE PLAN" : "GROWTH PLAN"}</div>
               <div className="plan-header">
                 <h3>Growth</h3>
                 <p className="plan-desc">For scaling agencies looking for deep lead intelligence.</p>
@@ -347,7 +347,7 @@ export default function PricingPage() {
           <div className="faq-list">
             {/* FAQ Item 1 */}
             <div className={`faq-item card-glass ${activeFaq === 0 ? "active" : ""}`}>
-              <button className="faq-question" onClick={() => toggleFaq(0)}>
+              <button className="faq-question" aria-expanded={activeFaq === 0} onClick={() => toggleFaq(0)}>
                 <span>How does the AI lead qualification engine score leads?</span>
                 <ChevronDown className="faq-arrow" />
               </button>
@@ -370,7 +370,7 @@ export default function PricingPage() {
 
             {/* FAQ Item 2 */}
             <div className={`faq-item card-glass ${activeFaq === 1 ? "active" : ""}`}>
-              <button className="faq-question" onClick={() => toggleFaq(1)}>
+              <button className="faq-question" aria-expanded={activeFaq === 1} onClick={() => toggleFaq(1)}>
                 <span>Is there a setup fee or long-term contract?</span>
                 <ChevronDown className="faq-arrow" />
               </button>
@@ -392,7 +392,7 @@ export default function PricingPage() {
 
             {/* FAQ Item 3 */}
             <div className={`faq-item card-glass ${activeFaq === 2 ? "active" : ""}`}>
-              <button className="faq-question" onClick={() => toggleFaq(2)}>
+              <button className="faq-question" aria-expanded={activeFaq === 2} onClick={() => toggleFaq(2)}>
                 <span>Can I synchronize LeadFlow AI with my existing HubSpot or Salesforce CRM?</span>
                 <ChevronDown className="faq-arrow" />
               </button>
@@ -414,7 +414,7 @@ export default function PricingPage() {
 
             {/* FAQ Item 4 */}
             <div className={`faq-item card-glass ${activeFaq === 3 ? "active" : ""}`}>
-              <button className="faq-question" onClick={() => toggleFaq(3)}>
+              <button className="faq-question" aria-expanded={activeFaq === 3} onClick={() => toggleFaq(3)}>
                 <span>What happens if I exceed my monthly lead processing limits?</span>
                 <ChevronDown className="faq-arrow" />
               </button>

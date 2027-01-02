@@ -1,6 +1,7 @@
 "use client";
 
 import "../globals.css";
+import "./workspace.css";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { 
@@ -34,7 +35,7 @@ function SidebarNav() {
   ];
 
   return (
-    <nav className="mt-6 px-2 md:px-3 space-y-1">
+    <nav aria-label="Workspace navigation" className="lf-workspace-nav mt-6 px-2 md:px-3 space-y-1">
       {menuItems.map((item) => {
         const Icon = item.icon;
         const isActive = pathname === item.href;
@@ -77,20 +78,20 @@ function DemoControllerPanel() {
   };
 
   return (
-    <div className="fixed bottom-4 right-4 z-50 max-w-[calc(100vw-6rem)] sm:max-w-sm w-80 bg-slate-900/95 border border-indigo-500/30 text-white rounded-xl shadow-lg backdrop-blur-md overflow-hidden font-sans transition-all duration-300">
-      <div 
-        onClick={() => setIsOpen(!isOpen)} 
-        className="flex items-center justify-between px-4 py-3 bg-slate-900 border-b border-indigo-500/20 cursor-pointer select-none"
+    <div className="lf-demo-panel fixed bottom-4 right-4 z-50 max-w-[calc(100vw-6rem)] sm:max-w-sm w-80 bg-slate-900/95 border border-indigo-500/30 text-white rounded-xl shadow-lg backdrop-blur-md overflow-hidden font-sans transition-all duration-300">
+      <button type="button" aria-expanded={isOpen} aria-controls="demo-control-body"
+        onClick={() => setIsOpen(!isOpen)}
+        className="lf-demo-toggle flex items-center justify-between px-4 py-3 border-b cursor-pointer select-none"
       >
         <div className="flex items-center gap-2">
           <Sparkles className="w-4 h-4 text-indigo-400 " />
           <span className="text-xs font-bold font-display uppercase tracking-wider text-indigo-200">Demo Control Hub</span>
         </div>
         {isOpen ? <ChevronDown className="w-4 h-4 text-slate-400" /> : <ChevronUp className="w-4 h-4 text-slate-400" />}
-      </div>
+      </button>
 
       {isOpen && (
-        <div className="p-4 space-y-4 text-xs">
+        <div id="demo-control-body" className="p-4 space-y-4 text-xs">
           {/* Quick Setup Actions */}
           <div className="grid grid-cols-2 gap-2 border-b border-slate-800 pb-3">
             <button
@@ -125,10 +126,10 @@ function DemoControllerPanel() {
             {/* Steps Stepper Tracker */}
             <div className="max-h-36 overflow-y-auto space-y-1.5 pr-1 bg-slate-950/40 p-2 rounded-lg border border-slate-800">
               {steps.map((st) => (
-                <div 
-                  key={st.num}
+                <button type="button"
+                  key={st.num} aria-current={demoScriptStep === st.num ? "step" : undefined}
                   onClick={() => triggerDemoStep(st.num)}
-                  className={`p-1.5 rounded transition-all cursor-pointer flex items-center gap-2 border ${
+                  className={`w-full text-left p-1.5 rounded transition-all cursor-pointer flex items-center gap-2 border ${
                     demoScriptStep === st.num 
                       ? "bg-indigo-600/20 border-indigo-500 text-white font-semibold"
                       : demoScriptStep > st.num
@@ -149,7 +150,7 @@ function DemoControllerPanel() {
                     <span className="text-[10px] truncate">{st.name}</span>
                     <span className="text-[8px] text-slate-500 truncate leading-none mt-0.5">{st.desc}</span>
                   </div>
-                </div>
+                </button>
               ))}
             </div>
 
@@ -183,9 +184,10 @@ function MainLayoutContent({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <div className="flex h-screen bg-[#f5f7fb] text-[#131b2e] font-sans antialiased overflow-hidden">
+    <div className="lf-workspace-shell flex h-dvh bg-[#f5f7fb] text-[#131b2e] font-sans antialiased overflow-hidden">
+      <a className="lf-workspace-skip" href="#workspace-content">Skip to content</a>
       {/* Sidebar */}
-      <aside className="w-16 md:w-[240px] bg-[#202c3a] border-r border-white/5 flex flex-col justify-between shrink-0">
+      <aside className="lf-workspace-sidebar w-16 md:w-[224px] bg-[#202c3a] border-r border-white/5 flex flex-col justify-between shrink-0">
         <div>
           {/* Logo */}
           <Link href="/" className="flex items-center gap-3 px-3 md:px-6 py-6 border-b border-white/5 hover:opacity-90 transition-opacity">
@@ -207,7 +209,7 @@ function MainLayoutContent({ children }: { children: React.ReactNode }) {
             </div>
             <div className="hidden md:flex flex-col">
               <span className="text-xs font-semibold text-white">Sales Administrator</span>
-              <span className="text-[10px] text-gray-500">{LEADFLOW_DEMO_MODE ? "demo@example.com" : "admin@leadflow.ai"}</span>
+              <span className="text-[10px] text-[#c0ccde]">{LEADFLOW_DEMO_MODE ? "demo@example.com" : "admin@leadflow.ai"}</span>
             </div>
           </div>
           <Link
@@ -223,7 +225,7 @@ function MainLayoutContent({ children }: { children: React.ReactNode }) {
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
         {/* Header */}
-        <header className="h-16 bg-white/80 backdrop-blur-md border-b border-slate-200/80 flex items-center justify-between px-3 md:px-8 shrink-0">
+        <header className="lf-workspace-header h-16 bg-white/80 backdrop-blur-md border-b border-slate-200/80 flex items-center justify-between px-3 md:px-8 shrink-0">
           <div className="flex items-center gap-3">
             <h2 className="text-sm font-semibold font-display text-slate-800 uppercase tracking-wider">
               {getPageTitle()}
@@ -249,9 +251,9 @@ function MainLayoutContent({ children }: { children: React.ReactNode }) {
           </div>
         </header>
 
-        {LEADFLOW_DEMO_MODE && <div role="note" className="shrink-0 bg-blue-50 border-b border-blue-200 text-blue-900 px-3 md:px-8 py-2 text-xs font-medium">PUBLIC DEMO • Fictional data and local session changes only. Do not enter real contact details or credentials. No live messages are sent.</div>}
+        {LEADFLOW_DEMO_MODE && <div role="note" className="lf-workspace-banner shrink-0 bg-blue-50 border-b border-blue-200 text-blue-900 px-3 md:px-8 py-2 text-xs font-medium">PUBLIC DEMO • Fictional data and local session changes only. Do not enter real contact details or credentials. No live messages are sent.</div>}
         {/* Content Body */}
-        <main className="flex-1 overflow-y-auto p-3 md:p-8 bg-[#f5f7fb] relative">
+        <main id="workspace-content" tabIndex={-1} className="lf-workspace-body flex-1 overflow-y-auto p-3 md:p-8 bg-[#f5f7fb] relative">
           {children}
         </main>
       </div>

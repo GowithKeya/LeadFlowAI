@@ -1,4 +1,5 @@
 import "./landing.css";
+import "./premium.css";
 import { LEADFLOW_DEMO_MODE } from "../../lib/demo-mode";
 
 export default function MarketingLayout({
