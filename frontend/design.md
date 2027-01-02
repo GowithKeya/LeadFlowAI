@@ -179,3 +179,10 @@ The marketing and overview workspace preview use warm paper, ink navy, restraine
 The narrative moves from scattered conversations to a connected lead record and a clear next action; the user-controlled workflow explains each stage without replacing scrolling or hiding information. Scroll reveals are an original, small React + IntersectionObserver + Web Animations implementation inspired by [React Bits Animated Content](https://reactbits.dev/animations/animated-content). No React Bits paid content, GSAP, or new dependencies are added. All copy stays visible without JavaScript and when reduced motion is requested.
 
 Demo mode remains gated by NEXT_PUBLIC_LEADFLOW_DEMO=1. No integrations, credentials, live requests, or purchases are enabled in the public preview. See tests/frontend/README.md for the browser regression command. The existing lockfile audit and old Next lint script are separate release-readiness tasks.
+
+
+## Clay-selected alternate (January 2027)
+
+Reference: [Clay homepage](https://www.clay.com/) and [2026 design rationale](https://www.clay.com/blog/new-homepage-2026). The selected approach explains a connected system using an original, illustrated lead-machine metaphor, not Clay’s source or its artwork: sample intake, qualification, lead record and a follow-up review. A centered heading sits above a full-width data-flow canvas, a dark workflow workspace and varied editorial capability sections. Mobile uses a legible 2x2 stage layout. All figures and outcomes are labeled fictional/illustrative and nothing is sent.
+
+Motion engine: Anime.js 5.1.0 (Julian Garnier, MIT, package/license distributed by npm). Pinned with dependency lock and install scripts disabled. It moves the SVG data token in the local sample; existing lightweight scroll reveals remain progressive, and motion is skipped for reduced-motion users. The new package has no reported audit finding; the pre-existing dependency audit remains open for release readiness.

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import FlowFactory from "./FlowFactory";
 import { ArrowDown, ArrowRight, ArrowUpRight, CalendarClock, Check, ChevronLeft, ChevronRight, CircleCheck, FileUp, GitBranch, Inbox, LayoutDashboard, Mail, MessageCircle, Search, Target, Users, X } from "lucide-react";
 import { LEADFLOW_DEMO_MODE } from "../../lib/demo-mode";
 
@@ -104,7 +105,7 @@ export default function LandingPage() {
   const current = workflow[step];
 
   return (
-    <div className="lf-premium" id="demo" ref={storyRef}>
+    <div className="lf-premium lf-clay-direction" id="demo" ref={storyRef}>
       <a className="lf-skip" href="#main-content">Skip to content</a>
       <header className="lf-header"><div className="lf-container lf-nav">
         <Brand />
@@ -115,12 +116,12 @@ export default function LandingPage() {
         <section className="lf-hero lf-container">
           <div className="lf-hero-copy">
             <p className="lf-eyebrow"><span /> AI-ASSISTED SALES OPERATIONS</p>
-            <h1>Move leads forward.<br/><em>Not paperwork.</em></h1>
-            <p className="lf-hero-description">LeadFlow brings qualification, personalized outreach, replies and follow-ups into a single workspace, so you can spend more time on the conversation.</p>
+            <h1>Make every lead <em>part of the flow.</em></h1>
+            <p className="lf-hero-description">Bring lead intake, qualification, conversations and follow-ups into one connected system. Move from scattered signals to a clear next action.</p>
             <div className="lf-actions"><Link href="/dashboard" className="lf-button lf-primary">Explore the workspace <ArrowUpRight size={18} /></Link><button className="lf-button lf-ghost" onClick={openWalkthrough}>See how it works <ArrowRight size={17} /></button></div>
             <p className="lf-hero-note"><CircleCheck size={15} />{LEADFLOW_DEMO_MODE ? "Interactive demo · Fictional prospects · No live messages" : "Qualification · Outreach · Follow-up"}</p>
           </div>
-          <div className="lf-hero-art"><DashboardPreview /><div className="lf-preview-caption"><span>01 / A clear view of your pipeline</span><span>Illustrative data, not customer results</span></div></div>
+          <div className="lf-hero-art"><FlowFactory /></div>
         </section>
         <section className="lf-story-bridge" aria-label="The lead operations journey">
           <div className="lf-container lf-story-grid">
@@ -134,7 +135,7 @@ export default function LandingPage() {
           <div className="lf-tabs" role="group" aria-label="Workflow steps">{workflow.map((item, i) => <button key={item.label} type="button" aria-pressed={step === i} className={step === i ? "active" : ""} onClick={() => setStep(i)}><span>0{i + 1}</span>{item.label}</button>)}</div>
           <div className="lf-workflow-grid" data-lf-reveal><div className="lf-workflow-copy"><p className="lf-step-count">STEP 0{step + 1} / 06</p><h3>{current.title}</h3><p>{current.description}</p><div className="lf-step-buttons"><button type="button" aria-label="Previous step" disabled={step === 0} onClick={() => setStep(v => v - 1)}><ChevronLeft size={18} /></button><button type="button" aria-label="Next step" disabled={step === workflow.length - 1} onClick={() => setStep(v => v + 1)}><ChevronRight size={18} /></button></div></div><WorkflowVisual step={step} /></div>
         </div></section>
-        <section className="lf-container lf-features-section" id="features"><div className="lf-section-heading" data-lf-reveal><div><p className="lf-eyebrow"><span /> 02 / PRODUCT</p><h2>Built around<br/>your next move.</h2></div><p>Six connected tools reduce the switching between lists, inboxes and task trackers.</p></div><div className="lf-features-grid">{capabilities.map((item, i) => <article className="lf-feature-card" key={item.title} data-lf-reveal data-lf-delay={(i % 3) * 60}><div><item.icon size={25} strokeWidth={1.8} /><span>0{i + 1}</span></div><h3>{item.title}</h3><p>{item.detail}</p></article>)}</div><div className="lf-panel" data-lf-reveal><LayoutDashboard size={30} /><div><h3>Pipeline dashboard</h3><p>Review lead counts, stages, conversion and scheduled follow-ups in the actual workspace.</p></div><Link className="lf-button lf-ghost" href="/dashboard">Explore dashboard <ArrowUpRight size={17}/></Link></div></section>
+        <section className="lf-container lf-features-section" id="features"><div className="lf-section-heading" data-lf-reveal><div><p className="lf-eyebrow"><span /> 02 / PRODUCT</p><h2>Built around<br/>your next move.</h2></div><p>Six connected tools reduce the switching between lists, inboxes and task trackers.</p></div><div className="lf-features-grid">{capabilities.map((item, i) => <article className="lf-feature-card" key={item.title} data-lf-reveal data-lf-delay={(i % 3) * 60}><div><item.icon size={25} strokeWidth={1.8} /><span>0{i + 1}</span></div><h3>{item.title}</h3><p>{item.detail}</p></article>)}</div><div className="lf-workspace-showcase" data-lf-reveal><div className="lf-workspace-showcase-copy"><p className="lf-eyebrow">THE RECORD IS THE RESULT</p><h3>Clarity, from the other side of the machine.</h3><p>Review lead counts, stages, conversion and scheduled follow-ups inside the real workspace. This snapshot is illustrative.</p><Link className="lf-button lf-primary" href="/dashboard">Explore dashboard <ArrowUpRight size={17}/></Link></div><DashboardPreview /></div></section>
         <section className="lf-roadmap" id="roadmap"><div className="lf-container"><div className="lf-section-heading" data-lf-reveal><div><p className="lf-eyebrow"><span /> 03 / PRODUCT DIRECTION</p><h2>What&apos;s next.</h2></div><p>These are proposed product directions, not capabilities available in the public demo.</p></div><div className="lf-roadmap-grid" data-lf-reveal>{roadmap.map((item, i) => <div key={item}><span>0{i + 1}</span><strong>{item}</strong><small>Planned</small></div>)}</div></div></section>
         <section className="lf-bottom lf-container" data-lf-reveal><div><p className="lf-eyebrow"><span /> READY TO EXPLORE?</p><h2>See the pipeline<br/>in action.</h2></div><div><p>Open the interactive workspace and see the lead journey for yourself.</p><Link className="lf-button lf-primary" href="/dashboard">Open workspace <ArrowUpRight size={18} /></Link></div></section>
       </main>
