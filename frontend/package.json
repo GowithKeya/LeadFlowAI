@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
+    "lint": "eslint .",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
@@ -16,7 +16,7 @@
     "clsx": "latest",
     "framer-motion": "^12.40.0",
     "lucide-react": "latest",
-    "next": "latest",
+    "next": "16.5.3",
     "react": "latest",
     "react-dom": "latest",
     "recharts": "latest",
@@ -28,6 +28,8 @@
     "@types/react": "latest",
     "@types/react-dom": "latest",
     "autoprefixer": "latest",
+    "eslint": "10.17.0",
+    "eslint-config-next": "16.5.3",
     "postcss": "latest",
     "tailwindcss": "latest",
     "typescript": "latest"

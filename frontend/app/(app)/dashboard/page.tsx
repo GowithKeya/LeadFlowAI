@@ -1,18 +1,16 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, CalendarClock, CircleCheck, GitBranch, Inbox, Layers, Users, Plus } from "lucide-react";
 import { useLeads } from "@/lib/lead-context";
 import { LEADFLOW_DEMO_MODE } from "@/lib/demo-mode";
 
 export default function DashboardPage() {
-  const [mounted, setMounted] = useState(false);
   const [showAll, setShowAll] = useState(false);
   const { leads, activities, followups, loading } = useLeads();
-  useEffect(() => setMounted(true), []);
 
-  if (!mounted || loading) return <div role="status" className="lf-dash-loading"><span/>Loading workspace…</div>;
+  if (loading) return <div role="status" className="lf-dash-loading"><span/>Loading workspace…</div>;
 
   const total = leads.length;
   const count = (stages: string[]) => leads.filter(lead => stages.includes(lead.stage)).length;
